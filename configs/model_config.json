@@ -1,0 +1,19 @@
+{
+  "mdeberta":{
+  "model_path": "dageor/bulgarian-mdeberta-sentiment",
+  "max_length": 512,
+  "temperature": 1.9166
+  },
+  "logistic_regression": {
+  "model_path": "models/logreg.joblib",
+  "threshold": 0.53999
+  },
+  "linear_svm": {
+  "model_path": "models/lsvm.joblib",
+  "threshold": 0.01001
+  },
+  "id2label": {
+    "0": "negative",
+    "1": "positive"
+  }
+}
