@@ -129,3 +129,12 @@ EDA suggesed, that the emoji usage is more frequently in a combination with nega
 # Licence 
 This project is licensed under the MIT License.
 
+# Citations
+@inproceedings{martinez2021evaluating,
+  title={Evaluating morphological typology in zero-shot cross-lingual transfer},
+  author={Mart{\'\i}nez-Garc{\'\i}a, Antonio and Badia, Toni and Barnes, Jeremy},
+  booktitle={Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing (Volume 1: Long Papers)},
+  pages={3136--3153},
+  year={2021}
+}
+
