@@ -1,7 +1,7 @@
 # bulgarian_reviews-sentiment-analysis
 Sentiment analysis on movies' reviews from Bulgaria
 
-This project presents a binary sentiment classifier built on movie reviews and compares the traditional baseline models to a fine-tuned multilingual transformers.
+This project presents a binary sentiment classifier built on movie reviews and compares the traditional baseline models to a fine-tuned multilingual transformer.
 
 # Overview
 
@@ -11,7 +11,7 @@ The primary objective is to classify user-generated reviews as positive or negat
 
 # Installation and Usage
 
-This repository provides a FastAPI application for sentiment classification of Bulgarian-language movie reviews using three models: Logistic Regression, Linear SVM, and fine-tuned mDeBERTa-v3.
+This repository provides a FastAPI application for sentiment classification of Bulgarian-language movie reviews using three models: Logistic Regression, Linear SVM, and [fine-tuned mDeBERTa model](https://huggingface.co/dageor/bulgarian-mdeberta-sentiment)
 
 ## 1. Clone the repository
 
@@ -55,7 +55,7 @@ Open the interactive API documentation at:
 
 http://127.0.0.1:8000/docs
 
-### 6. Make a prediction
+## 6. Make a prediction
 
 Use the `POST /predict` endpoint with a JSON request:
 
@@ -74,6 +74,15 @@ Available model choices are:
 
 The API returns the predicted sentiment (`positive` or `negative`), its numerical class label, and either a calibrated confidence score for mDeBERTa or the decision threshold used by the classical classifier.
 
+Example response:
+
+```json
+{
+  "label": 1,
+  "sentiment": "positive",
+  "confidence": 0.95,
+  "threshold": null
+}
 ### 7. Run automated tests
 
 ```powershell
@@ -83,7 +92,7 @@ python -m pytest tests/ -v
 The tests cover text preprocessing, temperature scaling, API model selection, and request validation.
 
 # Dataset
-The experiments use publicly available dataset, containing bulgarian-language user-generated reviews. The dataset is hosted on Hugging Face(https://huggingface.co/datasets/DGurgurov/bulgarian_sa). 
+The experiments use publicly available dataset, containing bulgarian-language user-generated reviews. The dataset is hosted on Hugging Face, [Bulgarian Sentiment Analysis Dataset](https://huggingface.co/datasets/DGurgurov/bulgarian_sa). 
 The dataset comes into three splits:
 
 |Split          |        Samples|
@@ -106,9 +115,9 @@ This imbalace motivated the use of class-weighted training and macro averaged F1
 ## Baseline models
 Two traditional ML classifiers were evaluated: Logistic Regression(LR) and Linear Support Vector Machine (SVM). 
 
-Both models were implemented using scikit-learn pipelines combining TF-IDF vectorization of character n-grams with a linear classifier. Text preprocessing consisted of lowercasting, trimming leading and trailing whitespace, and normalizing consecutive whitespace characters. 
+Both models were implemented using scikit-learn pipelines combining TF-IDF vectorization of character n-grams with a linear classifier. Text preprocessing consisted of lowercasing, trimming leading and trailing whitespace, and normalizing consecutive whitespace characters. 
 
-Hyperparameter selection was performed using grid search with stratified 5-fold cross-validation, optimizing macro-averaged F1-score. The search included TF-IDF n-gram configurations, regularization strenght, and class weights. Following hyperparameter selection, out-of-fold predictions were generated from the training set to optimize the classification decision threshold with macro-F1 as the objective. 
+Hyperparameter selection was performed using grid search with stratified 5-fold cross-validation, optimizing macro-averaged F1-score. The search included TF-IDF n-gram configurations, regularization strength, and class weights. Following hyperparameter selection, out-of-fold predictions were generated from the training set to optimize the classification decision threshold with macro-F1 as the objective. 
 
 The selected configurations were: 
 
@@ -121,7 +130,7 @@ The selected configurations were:
 
 ## Transformer Fine-Tuning
 The second approach differs as it involvs a pretrained multilingual transofrmer is performed. 
-Unlike TF-IDF representation, transformer model generate contextual contextual representations in which token representations deend on the surrounding text. 
+Unlike TF-IDF representation, transformer model generate contextual representations in which token representations deend on the surrounding text. 
 
 Fine-tuning was performed using Pytorch. The configuration included tuning the **learning rate**, **number of training epochs**, **weight_decay** again with the objective to maximize average f1_macro. The selected hyperparameters were:
 
@@ -165,7 +174,7 @@ Confusion matrices
 The overall accuracy for both baseline models exceeded 93% but the breakdown by class revealed the stark performance disparity between the two classes. This underlines the importance of class-specific metrics and macro-f1 when handling class imbalance data. Of course, there are specific techniques that could tackle such obstacles but given the colorful language used by users in movie reviews, a cautious and well-thought through approach is advised when applying methods to address class imbalance problems. :) 
 
 # Statistical Comparison 
-To quantify uncertainty in model performance differences, a paired nonparametric bootstrap analysis was conducted using 2,000 resamples of the held-out test set. From the experiment it was observed that mDeBERTa outperformed both LR and Linear SVM, while LR and SVM achieved similar performance with confidence interfvals for their differences including zero(see the figure below). 
+To quantify uncertainty in model performance differences, a paired nonparametric bootstrap analysis was conducted using 2,000 resamples of the held-out test set. From the experiment it was observed that mDeBERTa outperformed both LR and Linear SVM, while LR and SVM achieved similar performance with confidence intervals for their differences including zero(see the figure below). 
 
 <img width="989" height="590" alt="image" src="https://github.com/user-attachments/assets/01f68f21-d9bb-4adf-838d-eb2f704c81fe" />
 
@@ -193,7 +202,7 @@ It was observed that the transformer model was especially confident in the predi
 
 # Future Improvement
 1. Ensemble models
-The LR and Linear SVM classifiers exhibited different error distributions. While SVM generated more false positives, LR produced more false negatives. Although both models used TF-IDF character n-gram representations and identicall class weights, they employed different selected feature configuration, resulting in different learned decision boundaries. Hence a potential direction for further investigation on the baseline is ensemble learning. An initial experiment could measure the overlap between the misclassified examples to determine whether the models make siffuciently complementary errors. Then probability calibration and soft voting could be explored in order to improve the classification performance. 
+The LR and Linear SVM classifiers exhibited different error distributions. While SVM generated more false positives, LR produced more false negatives. Although both models used TF-IDF character n-gram representations and identical class weights, they employed different selected feature configuration, resulting in different learned decision boundaries. Hence a potential direction for further investigation on the baseline is ensemble learning. An initial experiment could measure the overlap between the misclassified examples to determine whether the models make siffuciently complementary errors. Then probability calibration and soft voting could be explored in order to improve the classification performance. 
 
 2. Emoji-Aware Feature Engineering 
 EDA suggesed, that the emoji usage is more frequently in a combination with negative negation, so maybe Emoji-Aware TF-IDF could be examined as possible extension.
