@@ -9,6 +9,79 @@ The baseline is implemented as a standard ML pipeline combining TF-IDF vectoriza
 
 The primary objective is to classify user-generated reviews as positive or negative, addressing inherent challenges such as ambiguous language, class imbalance and noisy annotation, and systematically compare the performance between interpretable classical ML models and black-box deep learning models.
 
+## Installation and Usage
+
+This repository provides a FastAPI application for sentiment classification of Bulgarian-language movie reviews using three models: Logistic Regression, Linear SVM, and fine-tuned mDeBERTa-v3.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/desislawar/bulgarian_reviews-sentiment-analysis.git
+cd bulgarian_reviews-sentiment-analysis
+```
+
+### 2. Create and activate a virtual environment
+
+On Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+### 4. Model artifacts
+
+The fitted Logistic Regression and Linear SVM pipelines are included in the `models/` directory.
+
+The fine-tuned mDeBERTa checkpoint is hosted separately on Hugging Face under `dageor/bulgarian-mdeberta-sentiment`.
+
+On the first application startup, Hugging Face Transformers automatically downloads the transformer checkpoint and tokenizer. An internet connection is required for the initial download, and subsequent runs can reuse the locally cached files.
+
+### 5. Start the FastAPI application
+
+Run the following command from the repository root:
+
+```powershell
+python -m uvicorn api.main:app --reload
+```
+
+Open the interactive API documentation at:
+
+http://127.0.0.1:8000/docs
+
+### 6. Make a prediction
+
+Use the `POST /predict` endpoint with a JSON request:
+
+```json
+{
+  "text": "Филмът беше страхотен!",
+  "model": "mdeberta"
+}
+```
+
+Available model choices are:
+
+- `mdeberta` (default)
+- `logistic_regression`
+- `linear_svm`
+
+The API returns the predicted sentiment (`positive` or `negative`), its numerical class label, and either a calibrated confidence score for mDeBERTa or the decision threshold used by the classical classifier.
+
+### 7. Run automated tests
+
+```powershell
+python -m pytest tests/ -v
+```
+
+The tests cover text preprocessing, temperature scaling, API model selection, and request validation.
+
 # Dataset
 The experiments use publicly available dataset, containing bulgarian-language user-generated reviews. The dataset is hosted on Hugging Face(https://huggingface.co/datasets/DGurgurov/bulgarian_sa). 
 The dataset comes into three splits:
