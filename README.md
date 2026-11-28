@@ -83,6 +83,7 @@ Example response:
   "confidence": 0.95,
   "threshold": null
 }
+```
 ### 7. Run automated tests
 
 ```powershell
