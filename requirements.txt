@@ -1,0 +1,20 @@
+
+# Data processing and ML
+numpy
+scipy
+scikit-learn
+joblib
+
+# Transformer inference
+torch
+transformers
+sentencepiece
+
+# FastAPI application
+fastapi
+uvicorn
+pydantic
+
+# Testing
+pytest
+httpx
