@@ -9,18 +9,18 @@ The baseline is implemented as a standard ML pipeline combining TF-IDF vectoriza
 
 The primary objective is to classify user-generated reviews as positive or negative, addressing inherent challenges such as ambiguous language, class imbalance and noisy annotation, and systematically compare the performance between interpretable classical ML models and black-box deep learning models.
 
-## Installation and Usage
+# Installation and Usage
 
 This repository provides a FastAPI application for sentiment classification of Bulgarian-language movie reviews using three models: Logistic Regression, Linear SVM, and fine-tuned mDeBERTa-v3.
 
-### 1. Clone the repository
+## 1. Clone the repository
 
 ```bash
 git clone https://github.com/desislawar/bulgarian_reviews-sentiment-analysis.git
 cd bulgarian_reviews-sentiment-analysis
 ```
 
-### 2. Create and activate a virtual environment
+## 2. Create and activate a virtual environment
 
 On Windows (PowerShell):
 
@@ -29,13 +29,13 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 3. Install dependencies
+## 3. Install dependencies
 
 ```powershell
 python -m pip install -r requirements.txt
 ```
 
-### 4. Model artifacts
+## 4. Model artifacts
 
 The fitted Logistic Regression and Linear SVM pipelines are included in the `models/` directory.
 
@@ -43,7 +43,7 @@ The fine-tuned mDeBERTa checkpoint is hosted separately on Hugging Face under `d
 
 On the first application startup, Hugging Face Transformers automatically downloads the transformer checkpoint and tokenizer. An internet connection is required for the initial download, and subsequent runs can reuse the locally cached files.
 
-### 5. Start the FastAPI application
+## 5. Start the FastAPI application
 
 Run the following command from the repository root:
 
