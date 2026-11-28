@@ -38,7 +38,7 @@ def client(monkeypatch):
     )  
 
     def mock_baseline_loader(path):
-        if Path(path).name == "logreg.jonlib":
+        if Path(path).name == "logreg.joblib":
             return mock_object["logreg"]
         if Path(path).name == "lsvm.joblib":
             return mock_object["lsvm"]
@@ -60,27 +60,31 @@ def test_health(client):
         "linear_svm",
     }
 
-    def test_mdeberta_prediction_and_default(client, monkeypatch):
-        test_client, mock_object = client
-        received = {}
+def test_mdeberta_prediction_and_default(client, monkeypatch):
+    test_client, mock_object = client
+    received = {}
 
-        def fake_predict(text, tokenizer, model,temperature):
-            received.update(
-                text = text, tokenizer = tokenizer, model = model, temperature = temperature
-            )
-            return{"label": 1, "sentiment": "positive", "confidence": 0.95}
+    def fake_predict(text, tokenizer, model,temperature):
+        received.update(
+            text = text, tokenizer = tokenizer, model = model, temperature = temperature
+        )
+        return{
+            "label": 1,
+            "sentiment": "positive", ""
+            "confidence": 0.95
+            }
 
-        monkeypatch.setattr(api_module, "predict_sentiment", fake_predict)
+    monkeypatch.setattr(api_module, "predict_sentiment", fake_predict)
 
-        # 'model' should select mDeBERTa by default if no prefence specified
-        response = test_client.post("/predict", json = {"text": "Страхотен филм!"})
-        assert response.status_code == 200
-        assert response.json()["label"] == 1
-        assert response.json()["confidence"] == pytest.approx(0.95)
-        assert received["text"] == "Страхотен филм!"
-        assert received["tokenizer"] is mock_object["tokenizer"]
-        assert received["model"] is mock_object["mdeberta"]
-        assert received["temperature"] == pytest.approx(1.9166)
+    # 'model' should select mDeBERTa by default if no prefence specified
+    response = test_client.post("/predict", json = {"text": "Страхотен филм!"})
+    assert response.status_code == 200
+    assert response.json()["label"] == 1
+    assert response.json()["confidence"] == pytest.approx(0.95)
+    assert received["text"] == "Страхотен филм!"
+    assert received["tokenizer"] is mock_object["tokenizer"]
+    assert received["model"] is mock_object["mdeberta"]
+    assert received["temperature"] == pytest.approx(1.9166)
 
 
 @pytest.mark.parametrize(
